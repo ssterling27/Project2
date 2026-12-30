@@ -49,8 +49,9 @@ axios.get(`/api/playlists/${pid}`, {
 
 document.getElementById('searchForSong').addEventListener('click', event => {
   const search = document.getElementById('songName').value
-  axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.search&track=${encodeURIComponent(search)}&api_key=7f3036e48535565b6ab375bd9c198876&format=json`)
-    .then(({ data: { results: { trackmatches: { track: songs } } } }) => {
+  // iTunes search is free and doesn't need an api key, but it limits how often you can search
+  axios.get(`https://itunes.apple.com/search?media=music&entity=song&limit=30&term=${encodeURIComponent(search)}`)
+    .then(({ data: { results: songs } }) => {
       const createResults = () => {
         const resultsElem = document.createElement('div')
         resultsElem.classList = 'card-section grid-container fluid'
@@ -64,34 +65,27 @@ document.getElementById('searchForSong').addEventListener('click', event => {
       }
       document.getElementById('songName').value = ''
       songs.forEach(song => {
-        axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=7f3036e48535565b6ab375bd9c198876&artist=${encodeURIComponent(song.artist)}&track=${encodeURIComponent(song.name)}&format=json`)
-          .then(({ data: { track } }) => {
-            // not every track on last.fm has an album
-            const artwork = track.album?.image?.[3]?.['#text'] || '/assets/css/YT_Music.jpg'
-            const albumTitle = track.album?.title || ''
-            const songElem = document.createElement('div')
-            songElem.classList = 'grid-x grid-margin-x font'
-            songElem.style = 'align-items: center;'
-            songElem.innerHTML = `
+        // itunes gives a 100px cover, ask for a bigger one
+        const artwork = song.artworkUrl100 ? song.artworkUrl100.replace('100x100', '300x300') : '/assets/css/YT_Music.jpg'
+        const songElem = document.createElement('div')
+        songElem.classList = 'grid-x grid-margin-x font'
+        songElem.style = 'align-items: center;'
+        songElem.innerHTML = `
       <div class="cell small-2 trackImage"><img src="${artwork}"></div>
-      <div class="cell small-2 trackName" style="margin-left:-3px;">${track.name}</div>
-      <div class="cell small-1 trackArtist" style="margin-right:10px;">${track.artist.name}</div>
-      <div class="cell small-2 trackAlbum">${albumTitle}</div>
-      <div class="cell small-1 trackLink"><a href="${track.url}">Link</a></div>
+      <div class="cell small-2 trackName" style="margin-left:-3px;">${song.trackName}</div>
+      <div class="cell small-1 trackArtist" style="margin-right:10px;">${song.artistName}</div>
+      <div class="cell small-2 trackAlbum">${song.collectionName || ''}</div>
+      <div class="cell small-1 trackLink"><a href="${song.trackViewUrl}">Link</a></div>
       <div class="cell small-2 trackMood"><input type="text" class="moodInput element-text" placeholder="Mood"></div>
       <div class="cell small-2 trackAdd"><button style="margin-bottom: 1rem;" type="button" class="button addSongSearch">Add Song</button></div>
       `
-            
-            document.getElementById('songsHere').append(songElem)
-          })
-          .catch(function (error) {
-            console.error(error);
-          })
+        
+        document.getElementById('songsHere').append(songElem)
       })
     })
     .catch(err => {
       console.error(err)
-      alert(`Song search is unavailable: ${err.response?.data?.message || err.message}`)
+      alert('Song search is unavailable right now, try again in a minute')
     })
 })
 

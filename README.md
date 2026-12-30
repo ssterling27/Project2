@@ -13,7 +13,7 @@ Technologies Used:
 
 Foundation for CSS
 Deployed with Heroku
-SoundCloud API
+iTunes Search API
 Node.js and Express.js
 NPM packages used mysql2, passport, passport-jwt, passport-local-sequelize, and sequelize
 
