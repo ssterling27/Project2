@@ -23,6 +23,14 @@ document.getElementById('createPlaylist').addEventListener('click', event => {
   .catch(err => console.log(err))
 })
 
+// pressing enter creates the playlist instead of reloading the page
+document.getElementById('playlistName').addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    document.getElementById('createPlaylist').click()
+  }
+})
+
 document.getElementById('logOut').addEventListener('click', () => {
   localStorage.removeItem('token')
   window.location = '/login'

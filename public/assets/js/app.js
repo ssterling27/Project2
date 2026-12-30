@@ -11,12 +11,14 @@ axios.get('/api/playlists/public', {
     playlists.forEach(({ id, name, u: { username }}) => {
       axios.get(`../api/playlists/${id}/song`)
       .then(({data: song }) => {
+      // playlists without songs have no artwork yet
+      const artwork = song && song.artwork ? song.artwork : '/assets/css/YT_Music.jpg'
       if (i < 5) {
         const carouselElem = document.createElement('div')
       carouselElem.classList = "card carouselThing"
-      carouselElem.src = `${song.artwork}`
+      carouselElem.src = `${artwork}`
       carouselElem.innerHTML = `
-      <img src="${song.artwork}">
+      <img src="${artwork}">
       <div class="card-section cut">
         <h5 class="header">${name}</h5>
         <div class="userButton">
@@ -35,7 +37,7 @@ axios.get('/api/playlists/public', {
       // playlistElem.style = ''
       playlistElem.innerHTML = `
       <div class="card space cardStyling">
-      <img class="playlistLink" src="${song.artwork}">
+      <img class="playlistLink" src="${artwork}">
       <div class="card-section cut playlistLink bottom">
         <h5 class="playlistLink header" style="font-size: 1.5rem;">${name}</h5>
         <h6 class="badge bg-primary rounded-pill playlistLink">${username}</h6>

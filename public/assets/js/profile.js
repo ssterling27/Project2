@@ -18,13 +18,15 @@ axios.get(`../api/users/playlists`, {
     playlists.forEach(({ id, name, public, u: { username } }) => {
       axios.get(`../api/playlists/${id}/song`)
       .then(({ data: song }) => {
+      // playlists without songs have no artwork yet
+      const artwork = song && song.artwork ? song.artwork : '/assets/css/YT_Music.jpg'
       const playlistElem = document.createElement('div')
       playlistElem.classList = 'cell small-3'
       playlistElem.id = `${id}`
       // playlistElem.style = ''
       playlistElem.innerHTML = `
       <div class="card space cardStyling">
-      <img class="playlistLink" src="${song.artwork}">
+      <img class="playlistLink" src="${artwork}">
       <div class="card-section playlistLink">
         <h5 class="playlistLink">${name}</h5>
         ${public ? '<img class="playlistLink" src="/assets/checkmark.png" style="width:30px;">' : '<img class="playlistLink" src="/assets/x-mark.png" style="width:30px;">'}
@@ -42,13 +44,14 @@ axios.get(`../api/users/playlists`, {
       }
     })
     .then(({ data: song }) => {
-      console.log(song)
+      if (!song) { return }
+      const artwork = song.artwork || '/assets/css/YT_Music.jpg'
       const allSongsElem = document.createElement('div')
       allSongsElem.classList = 'cell small-3'
       allSongsElem.id = 'allSongs'
       allSongsElem.innerHTML = `
       <div class="card space cardStyling">
-      <img class="allSongsLink" src="${song.artwork}">
+      <img class="allSongsLink" src="${artwork}">
       <div class="card-section allSongsLink">
         <h5 class="allSongsLink">All Songs</h5>
       </div>
