@@ -4,17 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js; connect-src https://itunes.apple.com; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Moodify</title>
-  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
 
-  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
-    integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/css/foundation.min.css"
     integrity="sha256-ogmFxjqiTMnZhxCqVmcqTvjfe1Y/ec4WaRj/aQPvn+I=" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/createPlaylist.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/createPlaylist.css">
 </head>
 
 <body>
@@ -23,10 +22,9 @@
   <div class="top-bar-left" style="font-family: 'Yaldevi', sans-serif; font-size: 1.25rem;">
     <ul class="menu">
       <li class="menu-text logo">Moodify</li>
-      <li><a class="link" href="/">Home</a></li>
-      <li><a class="link" href="/profile">Profile</a></li>
-      <li><a class="link" href="/create">Create</a></li>
-      <li><a href="/login" class="button warning" id="logOut">Log Out</a></li>
+      <li><a class="link" href="index.html">Home</a></li>
+      <li><a class="link" href="profile.html">Profile</a></li>
+      <li><a class="link" href="createPlaylist.html">Create</a></li>
     </ul>
   </div>
 </div>
@@ -72,19 +70,9 @@
 </section>
 
 
-  <!-- <div class="button-group align-center expand">
-   
-    <a class="success button">Save</a>
-    <a class="alert button">Delete</a>
-    <button class="dropdown button">Sort by Mood</button><div class="box"></div>
-    </a>
-  </div> -->
 
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  <script src="/assets/js/createPlaylist.js"></script>
-  <!-- <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.6.3/dist/js/foundation.min.js"
-    integrity="sha256-pRF3zifJRA9jXGv++b06qwtSqX1byFQOLjqa2PTEb2o=" crossorigin="anonymous"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js%22%3E</script> -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/createPlaylist.js"></script>
   
 </body>
 </html>

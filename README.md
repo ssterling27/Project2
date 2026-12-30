@@ -12,30 +12,21 @@ Kenny Benavides.
 Technologies Used:
 
 Foundation for CSS
-Deployed with Heroku
+Hosted on GitHub Pages
 iTunes Search API
-Node.js and Express.js
-NPM packages used mysql2, passport, passport-jwt, passport-local-sequelize, and sequelize
+Plain HTML, CSS and JavaScript
+Browser localStorage
+
+## How it works
+
+There is no server, login or database. Playlists are saved in your browser, so they stay on that browser and device, and clearing the site's data deletes them.
+
+The original 2021 version, with Node.js, Express, MySQL and user accounts, is in the git history at commit `7a56b7b`.
+
+## Hosting it on GitHub Pages
+
+In the repository's **Settings > Pages**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder.
 
 ## Running it locally
 
-You need [Node.js](https://nodejs.org) 18 or newer and MySQL 8.
-
-1. Create the database. By default the app connects as `root` with the password `rootroot`:
-
-   ```sql
-   CREATE DATABASE moodify_db;
-   ```
-
-   To use a different login or server, set `JAWSDB_URL` in `.env`, for example `JAWSDB_URL=mysql://user:password@localhost:3306/moodify_db`.
-
-2. Install and start:
-
-   ```bash
-   npm install
-   npm start
-   ```
-
-3. Open http://localhost:3000/login, register a user, then log in. The tables are created automatically on first start.
-
-`npm run dev` restarts the server whenever a file changes.
+Open `index.html` in a browser.
