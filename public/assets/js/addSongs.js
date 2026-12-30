@@ -89,6 +89,10 @@ document.getElementById('searchForSong').addEventListener('click', event => {
           })
       })
     })
+    .catch(err => {
+      console.error(err)
+      alert(`Song search is unavailable: ${err.response?.data?.message || err.message}`)
+    })
 })
 
 // pressing enter searches instead of reloading the page
