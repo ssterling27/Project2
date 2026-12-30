@@ -1,44 +1,41 @@
 const router = require('express').Router()
 const { Post, User, Playlist, Song } = require('../models')
 const passport = require('passport')
-const { song } = require('.')
-const { test } = require('media-typer')
 // get request for the songs in a playlist
 router.get('/playlists/:pid/songs', (req, res) => {
   Song.findAll({ where: { pid: req.params.pid }})
     .then(songs => res.json(songs))
-    .catch(err => console.log(err))
+    .catch(err => { console.log(err); res.sendStatus(500) })
 })
 // get request for all songs belonging to a user
-let allsongs = []
-let playlist_ids = []
 router.get('/allsongs/:uid', passport.authenticate('jwt'), (req, res) => {
   Playlist.findAll({ where: { uid: req.params.uid }, include: ['u'] } )
   .then(playlists => {
-    playlists.forEach(playlist => {
-      playlist_ids.push(playlist.dataValues.id)})
-      Song.findAll({ where: { pid: playlist_ids } })
+    const playlist_ids = playlists.map(playlist => playlist.id)
+      return Song.findAll({ where: { pid: playlist_ids } })
         .then(songs => {
           res.json(songs)
         })
-  }).catch(err => console.log(err))
+  }).catch(err => { console.log(err); res.sendStatus(500) })
   })
 
 router.get('/playlists/:pid/song', (req, res) => {
   Song.findOne({ where: { pid: req.params.pid }})
   .then(song => res.json(song))
-  .catch(err => console.log(err))
+  .catch(err => { console.log(err); res.sendStatus(500) })
 })
 
 router.get('/allsong/:uid', passport.authenticate('jwt'), (req, res) => {
   Playlist.findOne({ where: { uid: req.params.uid }, include: ['u'] })
   // .then(playlist => res.json(playlist))
     .then(playlist => {
+      // new users have no playlists yet
+      if (!playlist) { return res.json(null) }
       Song.findOne({ where: { pid: playlist.id } } )
         .then(song => res.json(song))
-        .catch(err => console.log(err))
+        .catch(err => { console.log(err); res.sendStatus(500) })
         })
-    .catch(err => console.log(err))
+    .catch(err => { console.log(err); res.sendStatus(500) })
     })
 
 
@@ -46,11 +43,8 @@ router.get('/allsong/:uid', passport.authenticate('jwt'), (req, res) => {
 router.get('/allsongs/:uid/mood/:mid', passport.authenticate('jwt'), (req, res) => {
   Playlist.findAll({ where: { uid: req.params.uid }, include: ['u'] })
     .then(playlists => {
-      playlists.forEach(playlist => {
-        playlist_ids.push(playlist.dataValues.id)
-      })
-      
-      Song.findAll({
+      const playlist_ids = playlists.map(playlist => playlist.id)
+      return Song.findAll({
         where: {
           pid: playlist_ids,
           mood: req.params.mid
@@ -59,14 +53,14 @@ router.get('/allsongs/:uid/mood/:mid', passport.authenticate('jwt'), (req, res) 
         .then(songs => {
           res.json(songs)
         })
-    }).catch(err => console.log(err))
+    }).catch(err => { console.log(err); res.sendStatus(500) })
 })
 
 // get request for specific mood
 router.get('/playlists/:pid/songs/mood/:mid', passport.authenticate('jwt'), (req, res) => {
   Song.findAll({ where: [ { pid: req.params.pid }, { mood: req.params.mid } ] })
     .then(songs => res.json(songs))
-    .catch(err => console.log(err))
+    .catch(err => { console.log(err); res.sendStatus(500) })
 })
 // post request to add new song
 router.post('/playlists/:pid/songs', passport.authenticate('jwt'), (req, res) => Song.create({
@@ -80,7 +74,7 @@ router.post('/playlists/:pid/songs', passport.authenticate('jwt'), (req, res) =>
 })
   .then(song => Song.findOne({ where: { id: song.id } }))
   .then(song => res.json(song))
-  .catch(err => console.log(err))
+  .catch(err => { console.log(err); res.sendStatus(500) })
 )
 
 router.put('/playlists/:pid/songs/:sid', passport.authenticate('jwt'), (req, res) => Song.update({
@@ -93,12 +87,12 @@ router.put('/playlists/:pid/songs/:sid', passport.authenticate('jwt'), (req, res
   artwork: req.body.artwork
 }, {where: { id: req.params.sid }} )
   .then(() => res.sendStatus(200))
-  .catch(err => console.log(err))
+  .catch(err => { console.log(err); res.sendStatus(500) })
 )
 
 router.delete('/playlists/:pid/songs/:sid', (req, res) => Song.destroy({ where: { id: req.params.sid } })
   .then(() => res.sendStatus(200))
-  .catch(err => console.log(err))
+  .catch(err => { console.log(err); res.sendStatus(500) })
 )
 
 module.exports = router

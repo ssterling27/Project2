@@ -5,7 +5,7 @@ document.getElementById('register').addEventListener('click', event => {
     password: document.getElementById('password').value
   })
   .then(() => alert('User registered! Log in'))
-  .catch(err => console.error(err))
+  .catch(err => alert(err.response?.data?.message || 'Could not register, try again'))
   document.getElementById('username').value = ''
   document.getElementById('password').value = ''
 })

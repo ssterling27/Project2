@@ -49,7 +49,7 @@ axios.get(`/api/playlists/${pid}`, {
 
 document.getElementById('searchForSong').addEventListener('click', event => {
   const search = document.getElementById('songName').value
-  axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.search&track=${search}&api_key=7f3036e48535565b6ab375bd9c198876&format=json`)
+  axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.search&track=${encodeURIComponent(search)}&api_key=7f3036e48535565b6ab375bd9c198876&format=json`)
     .then(({ data: { results: { trackmatches: { track: songs } } } }) => {
       const createResults = () => {
         const resultsElem = document.createElement('div')
@@ -64,16 +64,19 @@ document.getElementById('searchForSong').addEventListener('click', event => {
       }
       document.getElementById('songName').value = ''
       songs.forEach(song => {
-        axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=7f3036e48535565b6ab375bd9c198876&artist=${song.artist}&track=${song.name}&format=json`)
+        axios.get(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=7f3036e48535565b6ab375bd9c198876&artist=${encodeURIComponent(song.artist)}&track=${encodeURIComponent(song.name)}&format=json`)
           .then(({ data: { track } }) => {
+            // not every track on last.fm has an album
+            const artwork = track.album?.image?.[3]?.['#text'] || '/assets/css/YT_Music.jpg'
+            const albumTitle = track.album?.title || ''
             const songElem = document.createElement('div')
             songElem.classList = 'grid-x grid-margin-x font'
             songElem.style = 'align-items: center;'
             songElem.innerHTML = `
-      <div class="cell small-2 trackImage"><img src="${track.album.image[3]['#text']}"></div>
+      <div class="cell small-2 trackImage"><img src="${artwork}"></div>
       <div class="cell small-2 trackName" style="margin-left:-3px;">${track.name}</div>
       <div class="cell small-1 trackArtist" style="margin-right:10px;">${track.artist.name}</div>
-      <div class="cell small-2 trackAlbum">${track.album.title}</div>
+      <div class="cell small-2 trackAlbum">${albumTitle}</div>
       <div class="cell small-1 trackLink"><a href="${track.url}">Link</a></div>
       <div class="cell small-2 trackMood"><input type="text" class="moodInput element-text" placeholder="Mood"></div>
       <div class="cell small-2 trackAdd"><button style="margin-bottom: 1rem;" type="button" class="button addSongSearch">Add Song</button></div>
@@ -86,6 +89,14 @@ document.getElementById('searchForSong').addEventListener('click', event => {
           })
       })
     })
+})
+
+// pressing enter searches instead of reloading the page
+document.getElementById('songName').addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    document.getElementById('searchForSong').click()
+  }
 })
 
 document.addEventListener('click', event => {
@@ -121,7 +132,7 @@ document.addEventListener('click', event => {
   }
   else if (event.target.classList.contains('addSongSearch')) {
     console.log(event.target.parentNode.parentNode.childNodes)
-    artwork = event.target.parentNode.parentNode.childNodes[1].lastElementChild.currentSrc
+    artwork = event.target.parentNode.parentNode.childNodes[1].lastElementChild.getAttribute('src')
     track = event.target.parentNode.parentNode.childNodes[3].innerText
     artist = event.target.parentNode.parentNode.childNodes[5].innerText
     album = event.target.parentNode.parentNode.childNodes[7].innerText

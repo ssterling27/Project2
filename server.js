@@ -53,4 +53,7 @@ app.get('/allSongs/:uid', (req, res) => {
 require('./db')
   // reset database values with .sync({ force: true })
   .sync()
-  .then(() => app.listen(process.env.PORT || 3000))
+  .then(() => {
+    const port = process.env.PORT || 3000
+    app.listen(port, () => console.log(`Moodify running at http://localhost:${port}`))
+  })
